@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://cvlab-kaist.github.io/MORPHOS/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project Page"></a>
   <a href="#"><img src="https://img.shields.io/badge/Paper-arXiv-b31b1b" alt="arXiv"></a>
-  <a href="https://huggingface.co/datasets/wlsgur1018/MORPHOS"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-MORPHOS-ffce1c" alt="Model"></a>
+  <a href="https://huggingface.co/wlsgur1018/MORPHOS"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-MORPHOS-ffce1c" alt="Model"></a>
   <a href="https://huggingface.co/datasets/wlsgur1018/T-SLat-10K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-T--SLat--10K-ffce1c" alt="Dataset"></a>
 </p>
 
@@ -114,30 +114,41 @@ We present **MORPHOS**, an autoregressive 4D generative framework that produces 
 ### Flow DiT models
 
 We provide pretrained MORPHOS weights on Hugging Face:
-[Pretrained model](https://huggingface.co/datasets/wlsgur1018/MORPHOS)
+[Pretrained model and model card](https://huggingface.co/wlsgur1018/MORPHOS)
 
-| Model | Pretrained weight | Config |
+| Model | Checkpoint path in the model repository | Config |
 |---|---|---|
-| Temporal SS flow DiT  | `temporal_ss_flow_dit_w3_diffforcing.pt`   | `config/temporal_ss_flow_dit_w3_diffforcing.json` |
-| T-SLat flow DiT | `temporal_slat_flow_dit_w3_diffforcing.pt` | `config/temporal_slat_flow_dit_w3_diffforcing.json` |
+| Temporal SS flow DiT  | `temporal_ss_flow/temporal_ss_flow_dit_w3_diffforcing.pt` | `config/temporal_ss_flow_dit_w3_diffforcing.json` |
+| T-SLat flow DiT | `temporal_slat_flow/temporal_slat_flow_dit_w3_diffforcing.pt` | `config/temporal_slat_flow_dit_w3_diffforcing.json` |
 
-1. Download:
+1. From the MORPHOS GitHub checkout, download both checkpoints:
 
     ```bash
-    huggingface-cli download wlsgur1018/MORPHOS \
-        --local-dir <PATH_TO_MORPHOS_CHECKPOINTS>
+    hf download wlsgur1018/MORPHOS \
+        temporal_ss_flow/temporal_ss_flow_dit_w3_diffforcing.pt \
+        temporal_slat_flow/temporal_slat_flow_dit_w3_diffforcing.pt \
+        --repo-type model \
+        --local-dir ./checkpoints
     ```
 
-2. Then open `config/inference_video_to_4d.json` and replace the two `<PATH_TO_*_PT>` with the paths to the downloaded checkpoints:
+    Install the CLI with `pip install -U huggingface_hub` if `hf` is unavailable.
+    Both checkpoints are required (approximately 3.34 GB in total). Model
+    architecture configs are included in this GitHub repository.
+
+2. The default `config/inference_video_to_4d.json` uses the downloaded layout:
 
     ```json
     "ckpts": {
         "ss_config":    "./config/temporal_ss_flow_dit_w3_diffforcing.json",
-        "ss_weights":   "<PATH_TO_MORPHOS_CHECKPOINTS>/temporal_ss_flow_dit_w3_diffforcing.pt",
+        "ss_weights":   "./checkpoints/temporal_ss_flow/temporal_ss_flow_dit_w3_diffforcing.pt",
         "slat_config":  "./config/temporal_slat_flow_dit_w3_diffforcing.json",
-        "slat_weights": "<PATH_TO_MORPHOS_CHECKPOINTS>/temporal_slat_flow_dit_w3_diffforcing.pt"
+        "slat_weights": "./checkpoints/temporal_slat_flow/temporal_slat_flow_dit_w3_diffforcing.pt"
     }
     ```
+
+    If you download to another directory, update `ss_weights` and `slat_weights`
+    to match. Paths are relative to the GitHub checkout when running the launcher
+    from its root. The `checkpoints/` directory is ignored by Git.
 
 ### Encoder & Decoders
 We use original encoder decoders from [TRELLIS](https://github.com/microsoft/TRELLIS).
@@ -185,8 +196,6 @@ huggingface-cli download wlsguur/T-SLat-10K --repo-type dataset --local-dir ./T-
 # Combine and extract
 cat ./T-SLat-10K/t-slat-10k.tar.* | tar -xvf - -C ./
 ```
-
-For preparing your own training dataset, see [`dataset_toolkits/DATASET.md`](dataset_toolkits/DATASET.md).
 
 
 ## Training

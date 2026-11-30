@@ -399,17 +399,11 @@ FodyWeavers.xsd
 
 
 outputs/
-output_sweep/
-output_video/
 CLAUDE.md
-tmp
-graph_analysis/
-dataset_analysis/noise_decoded/
 models
+/checkpoints/
 trellis/representations/mesh/flexicubes/
 trellis/evaluation/fvd/styleganv/i3d_torchscript.pt
 results
-results_final_198k_256/
-morphos_abl_results/
-config/example_inference_config.json
 pytorch3d
+huggingface

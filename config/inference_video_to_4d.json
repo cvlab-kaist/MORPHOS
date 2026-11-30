@@ -1,9 +1,9 @@
 {
     "ckpts": {
         "ss_config":    "./config/temporal_ss_flow_dit_w3_diffforcing.json",
-        "ss_weights":   "<PATH_TO_SS_WEIGHTS_PT>",
+        "ss_weights":   "./checkpoints/temporal_ss_flow/temporal_ss_flow_dit_w3_diffforcing.pt",
         "slat_config":  "./config/temporal_slat_flow_dit_w3_diffforcing.json",
-        "slat_weights": "<PATH_TO_SLAT_WEIGHTS_PT>"
+        "slat_weights": "./checkpoints/temporal_slat_flow/temporal_slat_flow_dit_w3_diffforcing.pt"
     },
     "sampling": {
         "modes":      ["ar_kv"],
